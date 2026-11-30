@@ -12,8 +12,14 @@ export default function Root() {
       {/* 화면 전환 버튼 */}
       <div className="flex gap-2 p-3 border-b">
         {pages.map((p) => (
-          <button key={p} onClick={() => setPage(p)}
-            className={"px-3 py-1 rounded " + (page === p ? "bg-black text-white" : "bg-gray-200")}>
+          <button
+            key={p}
+            onClick={() => setPage(p)}
+            className={
+              "px-3 py-1 rounded " +
+              (page === p ? "bg-black text-white" : "bg-gray-200")
+            }
+          >
             {p}
           </button>
         ))}
@@ -24,7 +30,7 @@ export default function Root() {
         <App />
       </div>
       <div hidden={page !== "독서실 테스트"}>
-        <StudyTest />
+        <StudyTest isActive={page === "독서실 테스트"} />
       </div>
     </div>
   );
