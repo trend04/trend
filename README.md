@@ -1,97 +1,58 @@
-# 🚀 Personal Dashboard
+# 🚀 최신유행 - Study Dashboard
 
-A modern, all-in-one **productivity dashboard** built using **React (Vite)** and **Tailwind CSS** to help users organize their daily workflow efficiently.
+**React (Vite)** 기반 Personal Dashboard에 온라인 스터디카페를 추가한 공부 관리 서비스입니다.
 
-This application combines essential productivity tools into a single, clean interface — making it easier to manage tasks, track goals, stay focused, and build consistent habits.
+## 📚 원본 오픈소스 출처
 
----
+- 원본 저장소: https://github.com/hemendra-opensource/Personal_Dashboard
+- 라이선스: MIT License
 
 ## ✨ Features
 
-* ✅ **Task Management** – Add and manage daily tasks effortlessly
-* 🎯 **Goal Tracking** – Set and monitor personal goals
-* ⏱️ **Pomodoro Timer** – Stay focused using the 25-minute work cycle
-* 🔥 **Habit Streak** – Track daily consistency and build discipline
-* 📝 **Quick Notes** – Capture ideas instantly without distraction
+**기존 기능**
+- ✅ Task Management
+- 🎯 Goal Tracking
+- ⏱️ Pomodoro Timer
+- 🔥 Habit Streak
+- 📝 Quick Notes
 
----
+## 🔧 주요 변경 사항
 
-## 🖥️ UI Highlights
-
-* Clean and minimal design
-* Fully responsive layout
-* Smooth user experience with intuitive interactions
-* Built with utility-first styling using Tailwind CSS
-
----
+- 🪑 3D 온라인 스터디카페 (입실, 휴식, 퇴실, 채팅)
+- 🔄 Firebase 실시간 좌석 공유
+- 🎵 YouTube API 연동 테스트
 
 ## 🛠️ Tech Stack
 
-* **Frontend:** React (Vite)
-* **Styling:** Tailwind CSS
-* **Language:** JavaScript (ES6+)
+React (Vite), Tailwind CSS, Three.js (React Three Fiber), Firebase Realtime Database, YouTube Data API v3
 
----
-
-## 📦 Installation & Setup
+## 📦 실행 방법
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/personal-dashboard.git
-
-# Navigate into project folder
-cd personal-dashboard
-
-# Install dependencies
+git clone https://github.com/trend04/trend.git
+cd trend
 npm install
-
-# Run development server
 npm run dev
 ```
 
----
-
-## 📸 Preview
-
-*Add your project screenshot here for better presentation*
+프로젝트 폴더에 `.env.local` 파일을 만들고 아래 값을 입력합니다.
 
 ```
-![Preview](./src/images/image.png)
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_DB_URL=
+VITE_FIREBASE_PROJECT_ID=
 ```
-
----
 
 ## 🚀 Future Enhancements
 
-* 💾 LocalStorage / Database integration for data persistence
-* 🌙 Dark mode support
-* 🗑️ Edit/Delete functionality for tasks and goals
-* 🔔 Notifications & sound alerts for Pomodoro sessions
-* 📊 Analytics for productivity tracking
+- 캘린더·할 일 연동
+- 테마별 스터디룸과 음악
+- 스터디카페 랭킹
 
----
+## 🌐 배포 URL
 
-## 📚 What I Learned
-
-* Managing state effectively in React
-* Building reusable UI components
-* Structuring a scalable frontend project
-* Designing clean and responsive interfaces with Tailwind CSS
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
----
+https://studycafe-demo1.vercel.app/
 
 ## 📄 License
 
 This project is open-source and available under the MIT License.
-
----
-
-## 🌐 Connect with Me
-
-If you liked this project or have suggestions, feel free to connect!
