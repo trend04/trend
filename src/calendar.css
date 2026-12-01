@@ -1,0 +1,81 @@
+.react-calendar {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+
+/* 위쪽 월 이동 */
+.react-calendar__navigation {
+  align-items: center;
+  gap: 8px;
+}
+.react-calendar__navigation button {
+  height: 40px;
+  border: 1px solid #e3e8f2;
+  border-radius: 10px;
+  font-size: 22px;
+}
+.react-calendar__navigation__label {
+  flex-grow: 0 !important;
+  padding: 0 12px;
+  border: none !important;
+  background: none !important;
+  color: black;
+  font-size: 19px !important;
+  font-weight: bold;
+}
+
+/* 요일 */
+.react-calendar__month-view__weekdays {
+  border: 1px solid #e8edf5;
+  font-size: 13px;
+}
+.react-calendar__month-view__weekdays abbr { text-decoration: none; }
+.react-calendar__month-view__weekdays > div:first-child { color: #e5484d; }
+.react-calendar__month-view__weekdays > div:last-child { color: #2f6bff; }
+
+/* 날짜 칸 */
+.react-calendar__month-view__days { border-left: 1px solid #e8edf5; }
+.react-calendar .react-calendar__tile {
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-right: 1px solid #e8edf5;
+  border-bottom: 1px solid #e8edf5;
+  font-size: 15px;
+  color: #1c2540;
+}
+/* 일요일, 토요일, 다른 달 날짜 색 */
+.react-calendar__month-view__days button:nth-child(7n+1) { color: #e5484d; }
+.react-calendar__month-view__days button:nth-child(7n) { color: #2f6bff; }
+.react-calendar__month-view__days button.react-calendar__month-view__days__day--neighboringMonth { color: #bbc2d0; }
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus { background: #f2f6ff; }
+
+/* 오늘 */
+.react-calendar__tile--now { background: #fff8e1; }
+
+/* 선택한 날짜 */
+.react-calendar .react-calendar__tile--active,
+.react-calendar__tile--active:enabled:hover,
+.react-calendar__tile--active:enabled:focus {
+  background: #eaf1ff;
+  box-shadow: inset 0 0 0 2px #2f6bff;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* 할 일 점, 공부 시간 */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f6bff;
+}
+.study {
+  font-size: 11px;
+  color: #5b8cff;
+}
