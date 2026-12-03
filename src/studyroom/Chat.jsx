@@ -4,13 +4,13 @@ import { db } from "./firebase";
 
 let timer; // 말풍선을 지우는 타이머
 
-export default function Chat({ seatKey }) {
+export default function Chat({ seatsPath, seatKey }) {
   const [text, setText] = useState("");
 
   function send(e) {
     e.preventDefault(); // 새로고침 방지
     if (text.trim() === "") return;
-    const seatRef = ref(db, "seats/" + seatKey);
+    const seatRef = ref(db, seatsPath + "/" + seatKey);
     update(seatRef, { chat: text.trim() });
     setText("");
 
