@@ -27,9 +27,10 @@ export default function Ranking({ seats, title }) {
       <p className="text-sm text-slate-500">현재 방 참가자만 집계</p>
       {list.length === 0 && <p className="text-slate-400 mt-2">아직 앉은 사람이 없어요.</p>}
       {list.map((p, i) => (
-        <div key={p.key} className="flex justify-between py-2 border-b border-slate-100" style={{ background: i === 0 ? "#fff8e6" : "none" }}>
-          <span>{medal[i] || i + 1 + "위"} &nbsp;{p.name}</span>
-          <span>{formatTime(p.time)}</span>
+        <div key={p.key} className="py-2 border-b border-slate-100" style={{ display: "grid", gridTemplateColumns: "2.5rem 5.5rem auto", alignItems: "center", background: i === 0 ? "#fff8e6" : "none" }}>
+          <span>{medal[i] || i + 1 + "위"}</span>
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
+          <span style={{ fontVariantNumeric: "tabular-nums" }}>{formatTime(p.time)}</span>
         </div>
       ))}
     </div>
