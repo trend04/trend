@@ -6,3 +6,52 @@
   padding: 4px 10px;
   margin-right: 4px;
 }
+
+/* 연한 파란 배경 + 흰 카드 */
+.study-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #dcecff 0%, #eef5ff 45%, #f6faff 100%);
+}
+.study-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(60, 110, 190, 0.1);
+}
+.study-room .room-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 0;
+}
+.study-room .room-btn:hover {
+  border-color: #6ea0ff;
+  background: #f3f8ff;
+}
+
+/* 왼쪽 설정 / 가운데 방 / 오른쪽 랭킹 3단 (방이 가장 넓게) */
+.study-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 250px;
+  grid-template-areas: "settings main side";
+  gap: 16px;
+  align-items: start;
+}
+/* 화면이 좁으면 방을 맨 위에 크게 */
+@media (max-width: 1250px) {
+  .study-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "main main" "settings side";
+  }
+}
+@media (max-width: 700px) {
+  .study-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "main" "settings" "side";
+  }
+}

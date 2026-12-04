@@ -1,52 +1,59 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import StudyRoom from "./StudyRoom";
-import StudyMusic from "./StudyMusic";
+import { rooms } from "./rooms";
 import "./studyroom.css";
 
-export default function StudyTest({ isActive = true }) {
+export default function StudyTest() {
   const [name, setName] = useState("");
-  const [musicActivated, setMusicActivated] = useState(false);
-
-  // 독서실 탭에 처음 들어왔을 때만 음악 기능 활성화
-  useEffect(() => {
-    if (isActive) {
-      setMusicActivated(true);
-    }
-  }, [isActive]);
+  const [roomIndex, setRoomIndex] = useState(null); // null이면 방 목록 화면
+  const [seated, setSeated] = useState(false);
+  const room = rooms[roomIndex];
 
   return (
-    <div className="study-room p-4">
-      <h2 className="text-xl font-bold mb-3">
-        온라인 스터디카페
-      </h2>
+    <div className="study-room study-bg p-4">
+      <div className="mx-auto">
+        {/* 제목 */}
+        <h1 className="text-3xl font-bold text-slate-800">👥 온라인 스터디카페</h1>
+        <p className="text-slate-500 mt-1 mb-5">원하는 스터디카페를 선택하고 함께 공부해 보세요.</p>
 
-      {/* 기존 닉네임 입력 기능 */}
-      <div className="mb-4">
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="닉네임 입력"
-          maxLength={8}
-        />
-      </div>
+        {/* 방 목록 (세로 정렬) */}
+        {room === undefined && (
+          <div className="flex flex-col gap-3 max-w-5xl">
+            {rooms.map((r, i) => (
+              <button key={r.id} onClick={() => setRoomIndex(i)} className="study-card room-btn">
+                <span className="text-3xl">{r.icon}</span>
+                <span>
+                  <b className="text-lg">{r.name}</b>
+                  <br />
+                  <span className="text-slate-500 text-sm">{r.desc}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
-      {/* 기존 3D 독서실 + YouTube 음악 */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        {/* 선택한 방 화면 */}
+        {room !== undefined && (
+          <div>
+            <div className="mb-3">
+              <button disabled={seated} onClick={() => setRoomIndex(null)}>← 방 목록</button>
+              {seated && <span className="text-sm text-slate-500"> 퇴실해야 목록으로 갈 수 있어요.</span>}
+            </div>
 
-        {/* 기존 3D 스터디룸 */}
-        <div className="lg:col-span-2 min-w-0">
-          <StudyRoom
-            name={name || "익명"}
-            onEnter={() => console.log("입실")}
-            onExit={() => console.log("퇴실")}
-          />
-        </div>
-
-        {/* 새로 추가한 YouTube API 음악 */}
-        <div className="lg:col-span-1 min-w-0">
-          {musicActivated && <StudyMusic />}
-        </div>
-
+            <StudyRoom
+              key={room.id}
+              name={name}
+              setName={setName}
+              roomId={room.id}
+              roomName={room.name}
+              icon={room.icon}
+              theme={room.theme}
+              onSeated={setSeated}
+              onEnter={() => console.log("입실")}
+              onExit={() => console.log("퇴실")}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
