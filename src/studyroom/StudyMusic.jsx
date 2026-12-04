@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function StudyMusic() {
+export default function StudyMusic({ roomId }) {
   const [playlist, setPlaylist] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -10,13 +10,16 @@ export default function StudyMusic() {
     const controller = new AbortController();
 
     async function loadPlaylist() {
-      try {
-        setLoading(true);
-        setError("");
+      setLoading(true);
+      setError("");
+      setPlaylist(null);
 
-        const response = await fetch("/api/room-music", {
-          signal: controller.signal,
-        });
+      try {
+        // 선택한 방 ID를 서버에 전달
+        const response = await fetch(
+          "/api/room-music?room=" + encodeURIComponent(roomId),
+          { signal: controller.signal }
+        );
 
         const data = await response.json();
 
@@ -39,7 +42,9 @@ export default function StudyMusic() {
         if (controller.signal.aborted) return;
 
         console.error("음악 조회 오류:", err);
-        setError(err.message);
+        setError(
+          err.message || "음악 정보를 불러오지 못했습니다."
+        );
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -47,44 +52,42 @@ export default function StudyMusic() {
       }
     }
 
-    loadPlaylist();
+    if (roomId) {
+      loadPlaylist();
+    } else {
+      setLoading(false);
+      setError("방 정보가 없습니다.");
+    }
 
     return () => controller.abort();
-  }, []);
+  }, [roomId]);
 
   return (
-    <section
-      style={{
-        padding: 20,
-        marginTop: 20,
-        backgroundColor: "#ffffff",
-        border: "1px solid #e5e7eb",
-        borderRadius: 12,
-        maxWidth: 600,
-      }}
-    >
-      <h2>🎧 독서실 집중 음악</h2>
-
+    <section className="mt-3">
       {loading && (
-        <p>플레이리스트를 불러오는 중...</p>
+        <p className="text-sm text-slate-500">
+          플레이리스트를 불러오는 중...
+        </p>
       )}
 
       {error && (
-        <p role="alert" style={{ color: "red" }}>
+        <p role="alert" className="text-sm text-red-500">
           {error}
         </p>
       )}
 
       {playlist && (
-        <>
-          <h3>{playlist.title}</h3>
+        <div className="flex flex-col gap-2">
+          <h3 className="font-semibold text-slate-800">
+            {playlist.title}
+          </h3>
 
-          <p style={{ color: "#666" }}>
+          <p className="text-sm text-slate-500">
             {playlist.channel}
           </p>
 
-          {/* YouTube 플레이리스트 재생 */}
           <iframe
+            key={playlist.id}
             width="100%"
             style={{
               aspectRatio: "16 / 9",
@@ -103,8 +106,8 @@ export default function StudyMusic() {
             referrerPolicy="strict-origin-when-cross-origin"
           />
 
-          <p style={{ fontSize: 13, color: "#666" }}>
-            플레이어의 재생 버튼을 눌러 음악을 시작하세요.
+          <p className="text-xs text-slate-500">
+            재생 버튼을 눌러 음악을 시작하세요.
           </p>
 
           <a
@@ -114,10 +117,11 @@ export default function StudyMusic() {
             }
             target="_blank"
             rel="noopener noreferrer"
+            className="text-sm text-blue-600 underline"
           >
             YouTube에서 플레이리스트 열기
           </a>
-        </>
+        </div>
       )}
     </section>
   );
