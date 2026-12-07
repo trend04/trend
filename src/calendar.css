@@ -11,25 +11,28 @@
   gap: 8px;
 }
 .react-calendar__navigation button {
-  height: 40px;
+  height: 42px;
+  min-width: 42px;
   border: 1px solid #e3e8f2;
-  border-radius: 10px;
-  font-size: 22px;
+  border-radius: 12px;
+  font-size: 24px;
 }
 .react-calendar__navigation__label {
   flex-grow: 0 !important;
+  white-space: nowrap;
+  min-width: 170px;
   padding: 0 12px;
   border: none !important;
   background: none !important;
   color: black;
-  font-size: 19px !important;
+  font-size: 21px !important;
   font-weight: bold;
 }
 
 /* 요일 */
 .react-calendar__month-view__weekdays {
   border: 1px solid #e8edf5;
-  font-size: 13px;
+  font-size: 14px;
 }
 .react-calendar__month-view__weekdays abbr { text-decoration: none; }
 .react-calendar__month-view__weekdays > div:first-child { color: #e5484d; }
@@ -38,14 +41,14 @@
 /* 날짜 칸 */
 .react-calendar__month-view__days { border-left: 1px solid #e8edf5; }
 .react-calendar .react-calendar__tile {
-  height: 76px;
+  height: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   border-right: 1px solid #e8edf5;
   border-bottom: 1px solid #e8edf5;
-  font-size: 15px;
+  font-size: 16px;
   color: #1c2540;
 }
 /* 일요일, 토요일, 다른 달 날짜 색 */
@@ -56,7 +59,7 @@
 .react-calendar__tile:enabled:focus { background: #f2f6ff; }
 
 /* 오늘 */
-.react-calendar__tile--now { background: #fff8e1; }
+.react-calendar__tile--now { background: #fff8e1; border-radius: 12px; }
 
 /* 선택한 날짜 */
 .react-calendar .react-calendar__tile--active,
@@ -68,14 +71,185 @@
   font-weight: bold;
 }
 
-/* 할 일 점, 공부 시간 */
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2f6bff;
+/* 칸 안의 표시들 (공부 시간, 할 일) */
+.marks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.study,
+.todo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .study {
-  font-size: 11px;
-  color: #5b8cff;
+  background: #e3efff;
+  color: #2f6bff;
 }
+.todo {
+  background: #ffeaf0;
+  color: #e5527a;
+}
+.todo.done {
+  background: #e6f7ec;
+  color: #2f9e5a;
+}
+
+/* 공휴일: 날짜 숫자와 이름을 빨간색으로 */
+.react-calendar__tile.holiday abbr {
+  color: #e5484d;
+}
+.holiday-name {
+  display: block;
+  font-size: 12px;
+  color: #e5484d;
+}
+
+/* ---------- 페이지 전체 / 카드 ---------- */
+.cal-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f1ff 0%, #f6f9ff 45%, #fff7fa 100%);
+}
+.box {
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(80, 110, 180, 0.08);
+}
+
+/* 페이지 전체 폭 (예시 사진 비율: 왼쪽 65% / 오른쪽 35%) */
+.cal-page { padding: 28px 32px; }
+.cal-inner { max-width: 1500px; margin: 0 auto; }
+.cal-header, .cal-grid {
+  display: grid;
+  grid-template-columns: 1.88fr 1fr;
+  gap: 16px;
+}
+.cal-header {
+  position: relative;
+  overflow: hidden;
+  align-items: end;
+  margin-bottom: 16px;
+  padding: 24px 28px 20px;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #dfeaff 0%, #eaf2ff 55%, #f3f7ff 100%);
+}
+.cal-header > :not(.cal-wave) { position: relative; z-index: 1; }
+.cal-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.cal-illust { width: 100%; max-width: 320px; justify-self: end; margin-bottom: -4px; }
+.cal-left, .cal-right { min-width: 0; }
+@media (max-width: 1000px) {
+  .cal-header, .cal-grid { grid-template-columns: 1fr; }
+  .cal-illust { display: none; }
+}
+
+/* 통계 카드 */
+.stat-row { display: grid; grid-template-columns: 1.1fr 1fr 1.25fr; gap: 12px; }
+@media (max-width: 700px) { .stat-row { grid-template-columns: 1fr; } }
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 18px;
+  padding: 8px 16px;
+  box-shadow: 0 4px 14px rgba(80, 110, 180, 0.08);
+}
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+.stat-label { line-height: 1.3; font-size: 12px; color: #6b7794; }
+.stat-value { line-height: 1.25; font-size: 18px; font-weight: 800; color: #1c2540; white-space: nowrap; }
+
+/* 완료율 막대 */
+.bar {
+  flex: 1;
+  height: 10px;
+  background: #e8edf5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5b8cff, #8fb0ff);
+  border-radius: 999px;
+}
+
+/* 오늘 버튼 */
+.today-btn {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  z-index: 1;
+  padding: 6px 18px;
+  border: 1px solid #e3e8f2;
+  border-radius: 999px;
+  font-size: 15px;
+  color: #4b5a7c;
+  background: #f7f9fe;
+}
+.today-btn:hover { background: #eaf1ff; }
+
+/* 주간 그래프 + 합계 */
+.week-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.week-svg { flex: 1 1 360px; min-width: 300px; max-width: 640px; }
+.week-total {
+  background: #eaf1ff;
+  border-radius: 16px;
+  padding: 14px 24px;
+  font-size: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 선택한 날짜 패널 */
+.day-study {
+  background: #f3f7ff;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  font-size: 15px;
+  background: #f7f9fe;
+  border-radius: 12px;
+}
+.del-btn { color: #c3cadb; display: flex; }
+.del-btn:hover { color: #e5484d; }
+
+/* 표시 안내 */
+.guide {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #fffaf0;
+  border-radius: 16px;
+  font-size: 15px;
+  color: #5b6b8c;
+}
+.guide p { margin: 6px 0; display: flex; align-items: center; gap: 8px; }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import StudyRoom from "./StudyRoom";
 import { rooms } from "./rooms";
+import StudyMusic from "./StudyMusic";
 import "./studyroom.css";
 
 export default function StudyTest({
@@ -92,6 +93,7 @@ export default function StudyTest({
               roomName={room.name}
               icon={room.icon}
               theme={room.theme}
+              music={<StudyMusic roomId={room.id} />}
               onSeated={handleSeated}
               onStudyFinished={onStudyFinished}
               onEnter={() => console.log("입실")}
