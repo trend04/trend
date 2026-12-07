@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import StudyRoom from "./StudyRoom";
 import { rooms } from "./rooms";
 import StudyMusic from "./StudyMusic";
+import PageBanner from "../components/PageBanner";
 import "./studyroom.css";
 
 export default function StudyTest({

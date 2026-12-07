@@ -1,0 +1,46 @@
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 24px 28px 22px;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #cfe0ff 0%, #dde9ff 55%, #ebf2ff 100%);
+}
+.page-banner-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.page-banner-left,
+.page-banner-right { position: relative; z-index: 1; }
+.page-banner-left { flex: 1; min-width: 0; max-width: 780px; }
+.page-banner-right { width: 320px; flex-shrink: 0; margin-bottom: -4px; }
+
+.page-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #1e293b;
+}
+.page-banner-icon { display: flex; color: #3b82f6; }
+.page-banner-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: #64748b;
+}
+
+/* 작은 화면에서는 오른쪽 그림 숨김 */
+@media (max-width: 1000px) {
+  .page-banner-right { display: none; }
+}
