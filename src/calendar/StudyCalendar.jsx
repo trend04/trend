@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
+import Icon from "../components/Icon";
+import PageBanner from "../components/PageBanner";
 import "./calendar.css";
 
 // 날짜를 2026-12-01 형식으로 바꾸기
@@ -11,27 +13,33 @@ const toKey = (date) => date.toLocaleDateString("sv-SE");
 const HOLIDAY_URL = "https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo";
 
 
-// 이모지 대신 쓰는 간단한 선 아이콘
-const ICONS = {
-  calendar: <><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
-  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-  timer: <><path d="M10 2h4" /><circle cx="12" cy="14" r="8" /><path d="M12 14l3-3" /></>,
-  check: <path d="M20 6 9 17l-5-5" />,
-  checkCircle: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
-  target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
-  chart: <><path d="M3 3v18h18" /><path d="m7 15 4-5 3 3 5-7" /></>,
-  pin: <><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></>,
-  edit: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></>,
-  list: <><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6h.01M4 12h.01M4 18h.01" /></>,
-  info: <><circle cx="12" cy="12" r="9" /><path d="M12 16v-4M12 8h.01" /></>,
-  flag: <><path d="M4 22V4" /><path d="M4 4h13l-2 4 2 4H4" /></>,
-  x: <path d="M18 6 6 18M6 6l12 12" />,
-};
-
-function Icon({ name, size = 18 }) {
+// 헤더 오른쪽 달력 그림
+function CalendarArt() {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-      {ICONS[name]}
+    <svg className="cal-illust" viewBox="0 0 280 170">
+      <ellipse cx="140" cy="148" rx="125" ry="16" fill="#fbeccb" />
+      {/* 달력 */}
+      <g transform="rotate(-6 120 80)">
+        <rect x="70" y="22" width="120" height="105" rx="12" fill="#fff" stroke="#c9d9fb" strokeWidth="2" />
+        <rect x="70" y="22" width="120" height="26" rx="12" fill="#7ea6ff" />
+        <rect x="70" y="36" width="120" height="12" fill="#7ea6ff" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle key={i} cx={88 + i * 21} cy="20" r="5" fill="#fff" stroke="#7ea6ff" strokeWidth="3" />
+        ))}
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2, 3, 4].map((c) => (
+            <rect key={r + "-" + c} x={78 + c * 21} y={56 + r * 17} width="14" height="11" rx="3" fill={r === 2 && c === 3 ? "#ffd36b" : "#dbe7ff"} />
+          ))
+        )}
+      </g>
+      {/* 연필통 */}
+      <rect x="40" y="82" width="26" height="40" rx="6" fill="#fff" stroke="#c9d9fb" strokeWidth="2" />
+      <rect x="46" y="60" width="5" height="26" rx="2" fill="#ffd36b" transform="rotate(-12 48 73)" />
+      <rect x="55" y="56" width="5" height="30" rx="2" fill="#ff9db5" transform="rotate(8 57 71)" />
+      {/* 책 */}
+      <rect x="165" y="104" width="85" height="17" rx="5" fill="#8fd3b0" />
+      <rect x="172" y="88" width="78" height="17" rx="5" fill="#ffd36b" />
+      <rect x="178" y="73" width="70" height="16" rx="5" fill="#ff9db5" />
     </svg>
   );
 }
@@ -146,79 +154,45 @@ export default function StudyCalendar({ tasks = [], onAddTask, onToggleTask, onD
 
   return (
     <div className="cal-page"><div className="cal-inner">
-      {/* 헤더: 제목 + 통계 카드 + 그림 */}
-      <div className="cal-header">
-        {/* 배경 물결 */}
-        <svg className="cal-wave" viewBox="0 0 1200 240" preserveAspectRatio="none">
-          <path d="M0 150 C 200 90, 380 210, 600 150 S 1000 70, 1200 140 L1200 240 L0 240 Z" fill="#ffffff" opacity="0.45" />
-          <path d="M0 190 C 240 140, 420 230, 680 185 S 1020 130, 1200 190 L1200 240 L0 240 Z" fill="#ffffff" opacity="0.55" />
-        </svg>
-        <div className="cal-header-left">
-          <h1 className="text-3xl font-bold flex items-center gap-3"><span className="text-blue-500"><Icon name="calendar" size={30} /></span>학습 캘린더</h1>
-          <p className="text-gray-500 mt-1 mb-4 flex items-center gap-2">
-            <Icon name="calendar" size={17} />
-            {view.getFullYear()}년 {view.getMonth() + 1}월
-          </p>
-
-          <div className="stat-row">
-            <div className="stat-card">
-              <div className="stat-icon bg-blue-100 text-blue-600"><Icon name="timer" size={20} /></div>
-              <div>
-                <p className="stat-label">이번 달 순공 시간</p>
-                <p className="stat-value">{toTime(monthSec)}</p>
-              </div>
+      {/* 헤더: 공통 배너 + 통계 카드 + 그림 */}
+      <PageBanner
+        icon="calendar"
+        title="학습 캘린더"
+        sub={`${view.getFullYear()}년 ${view.getMonth() + 1}월`}
+        subIcon="calendar"
+        right={<CalendarArt />}
+      >
+        <div className="stat-row">
+          <div className="stat-card">
+            <div className="stat-icon bg-blue-100 text-blue-600"><Icon name="timer" size={20} /></div>
+            <div>
+              <p className="stat-label">이번 달 순공 시간</p>
+              <p className="stat-value">{toTime(monthSec)}</p>
             </div>
+          </div>
 
-            <div className="stat-card">
-              <div className="stat-icon bg-green-100 text-green-600"><Icon name="checkCircle" size={20} /></div>
-              <div>
-                <p className="stat-label">오늘 남은 할 일</p>
-                <p className="stat-value">{todayLeft}개</p>
-              </div>
+          <div className="stat-card">
+            <div className="stat-icon bg-green-100 text-green-600"><Icon name="checkCircle" size={20} /></div>
+            <div>
+              <p className="stat-label">오늘 남은 할 일</p>
+              <p className="stat-value">{todayLeft}개</p>
             </div>
+          </div>
 
-            <div className="stat-card wide">
-              <div className="stat-icon bg-pink-100 text-pink-500"><Icon name="target" size={20} /></div>
-              <div className="flex-1">
-                <p className="stat-label">이번 달 완료율</p>
-                <div className="flex items-center gap-2">
-                  <p className="stat-value">{rate}%</p>
-                  <div className="bar">
-                    <div className="bar-fill" style={{ width: `${rate}%` }}></div>
-                  </div>
+          <div className="stat-card wide">
+            <div className="stat-icon bg-pink-100 text-pink-500"><Icon name="target" size={20} /></div>
+            <div className="flex-1">
+              <p className="stat-label">이번 달 완료율</p>
+              <div className="flex items-center gap-2">
+                <p className="stat-value">{rate}%</p>
+                <div className="bar">
+                  <div className="bar-fill" style={{ width: `${rate}%` }}></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        {/* 오른쪽 달력 그림 (작은 화면에서는 숨김) */}
-        <svg className="cal-illust" viewBox="0 0 280 170">
-          <ellipse cx="140" cy="148" rx="125" ry="16" fill="#fbeccb" />
-          {/* 달력 */}
-          <g transform="rotate(-6 120 80)">
-            <rect x="70" y="22" width="120" height="105" rx="12" fill="#fff" stroke="#c9d9fb" strokeWidth="2" />
-            <rect x="70" y="22" width="120" height="26" rx="12" fill="#7ea6ff" />
-            <rect x="70" y="36" width="120" height="12" fill="#7ea6ff" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <circle key={i} cx={88 + i * 21} cy="20" r="5" fill="#fff" stroke="#7ea6ff" strokeWidth="3" />
-            ))}
-            {[0, 1, 2, 3].map((r) =>
-              [0, 1, 2, 3, 4].map((c) => (
-                <rect key={r + "-" + c} x={78 + c * 21} y={56 + r * 17} width="14" height="11" rx="3" fill={r === 2 && c === 3 ? "#ffd36b" : "#dbe7ff"} />
-              ))
-            )}
-          </g>
-          {/* 연필통 */}
-          <rect x="40" y="82" width="26" height="40" rx="6" fill="#fff" stroke="#c9d9fb" strokeWidth="2" />
-          <rect x="46" y="60" width="5" height="26" rx="2" fill="#ffd36b" transform="rotate(-12 48 73)" />
-          <rect x="55" y="56" width="5" height="30" rx="2" fill="#ff9db5" transform="rotate(8 57 71)" />
-          {/* 책 */}
-          <rect x="165" y="104" width="85" height="17" rx="5" fill="#8fd3b0" />
-          <rect x="172" y="88" width="78" height="17" rx="5" fill="#ffd36b" />
-          <rect x="178" y="73" width="70" height="16" rx="5" fill="#ff9db5" />
-        </svg>
-      </div>
+      </PageBanner>
 
       <div className="cal-grid">
         {/* 왼쪽: 달력 + 주간 추이 */}

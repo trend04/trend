@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import App from "./App";
 import StudyTest from "./studyroom/StudyTest";
-import StudyCalendar from "./StudyCalendar";
+import StudyCalendar from "./calendar/StudyCalendar";
 
 const pages = ["홈", "캘린더", "스터디카페"];
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import StudyRoom from "./StudyRoom";
 import { rooms } from "./rooms";
 import StudyMusic from "./StudyMusic";
+import PageBanner from "../components/PageBanner";
 import "./studyroom.css";
 
 export default function StudyTest() {
@@ -13,13 +14,12 @@ export default function StudyTest() {
   return (
     <div className="study-room study-bg p-4">
       <div className="mx-auto">
-        {/* 제목 */}
-        <h1 className="text-3xl font-bold text-slate-800">
-          👥 온라인 스터디카페
-        </h1>
-        <p className="text-slate-500 mt-1 mb-5">
-          원하는 스터디카페를 선택하고 함께 공부해 보세요.
-        </p>
+        {/* 제목 (공통 배너) */}
+        <PageBanner
+          icon="users"
+          title="온라인 스터디카페"
+          sub="원하는 스터디카페를 선택하고 함께 공부해 보세요."
+        />
 
         {/* 방 목록 (세로 정렬) */}
         {room === undefined && (

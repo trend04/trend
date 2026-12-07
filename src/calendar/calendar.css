@@ -127,35 +127,16 @@
 /* 페이지 전체 폭 (예시 사진 비율: 왼쪽 65% / 오른쪽 35%) */
 .cal-page { padding: 28px 32px; }
 .cal-inner { max-width: 1500px; margin: 0 auto; }
-.cal-header, .cal-grid {
+.cal-grid {
   display: grid;
   grid-template-columns: 1.88fr 1fr;
   gap: 16px;
 }
-.cal-header {
-  position: relative;
-  overflow: hidden;
-  align-items: end;
-  margin-bottom: 16px;
-  padding: 24px 28px 20px;
-  border-radius: 26px;
-  background: linear-gradient(120deg, #dfeaff 0%, #eaf2ff 55%, #f3f7ff 100%);
-}
-.cal-header > :not(.cal-wave) { position: relative; z-index: 1; }
-.cal-wave {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-.cal-illust { width: 100%; max-width: 320px; justify-self: end; margin-bottom: -4px; }
+.stat-row { margin-top: 4px; }
+.cal-illust { width: 100%; display: block; }
 .cal-left, .cal-right { min-width: 0; }
 @media (max-width: 1000px) {
-  .cal-header, .cal-grid { grid-template-columns: 1fr; }
-  .cal-illust { display: none; }
+  .cal-grid { grid-template-columns: 1fr; }
 }
 
 /* 통계 카드 */
