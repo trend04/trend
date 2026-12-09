@@ -239,18 +239,33 @@ export default function StudyRoom({
       {/* 입장 설정 */}
       <div className="study-card" style={{ gridArea: "settings" }}>
         <div className="flex justify-between items-center mb-3">
-          <b className="text-lg">⚙️ 입장 설정</b>
+          <b className="text-lg">
+            <span className="study-emoji">⚙️</span> 입장 설정
+          </b>
 
           <span
             style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
               background: badge[1],
               color: badge[2],
               borderRadius: 12,
-              padding: "2px 10px",
+              padding: "4px 10px",
               fontSize: 13,
+              whiteSpace: "nowrap",
             }}
           >
-            ● {badge[0]}
+            <span
+              style={{
+                width: 9,
+                height: 9,
+                borderRadius: "50%",
+                backgroundColor: badge[2],
+                flexShrink: 0,
+              }}
+            />
+            {badge[0]}
           </span>
         </div>
 
@@ -332,11 +347,31 @@ export default function StudyRoom({
         )}
 
         {/* 방석 색 안내 */}
-        <p className="text-sm mt-4">
-          <span style={{ color: statusColor.empty }}>●</span> 빈 자리{" "}
-          <span style={{ color: statusColor.study }}>●</span> 공부 중{" "}
-          <span style={{ color: statusColor.rest }}>●</span> 휴식 중
-        </p>
+        <div className="study-seat-legend">
+          <span className="study-seat-legend-item">
+            <span
+              className="study-seat-dot"
+              style={{ backgroundColor: statusColor.empty }}
+            />
+            빈 자리
+          </span>
+
+          <span className="study-seat-legend-item">
+            <span
+              className="study-seat-dot"
+              style={{ backgroundColor: statusColor.study }}
+            />
+            공부 중
+          </span>
+
+          <span className="study-seat-legend-item">
+            <span
+              className="study-seat-dot"
+              style={{ backgroundColor: statusColor.rest }}
+            />
+            휴식 중
+          </span>
+        </div>
 
         <p className="text-sm mt-2 p-2 rounded-lg bg-blue-50 text-slate-600">
           착석 버튼을 누르거나 빈 방석을 직접 클릭해서 앉을 수 있어요.
@@ -347,7 +382,7 @@ export default function StudyRoom({
       <div className="study-card" style={{ gridArea: "main" }}>
         <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
           <b className="text-lg">
-            {icon} {roomName}
+            <span className="study-emoji">{icon}</span> {roomName}
           </b>
 
           <span
@@ -358,7 +393,10 @@ export default function StudyRoom({
               padding: "4px 12px",
             }}
           >
-            👥 현재 참가자 {people}명{" | "}⏱ 전체 순공 {formatTime(total)}
+            <span className="study-emoji">👥</span> 현재 참가자 {people}명
+            {" | "}
+            <span className="study-emoji">⏱️</span> 전체 순공{" "}
+            {formatTime(total)}
           </span>
         </div>
 
@@ -373,7 +411,9 @@ export default function StudyRoom({
         <Ranking seats={seats} title={roomName} />
 
         <div className="study-card">
-          <b className="text-lg">🎧 집중 음악</b>
+          <b className="text-lg">
+            <span className="study-emoji">🎧</span> 집중 음악
+          </b>
 
           {music || (
             <p className="text-sm text-slate-400 mt-2">

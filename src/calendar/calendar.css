@@ -234,3 +234,27 @@
   color: #5b6b8c;
 }
 .guide p { margin: 6px 0; display: flex; align-items: center; gap: 8px; }
+
+
+/* 캘린더 이전 달 / 다음 달 화살표 중앙 정렬 */
+.cal-page .react-calendar__navigation__prev-button,
+.cal-page .react-calendar__navigation__next-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  line-height: 1;
+}
+
+/* SVG 화살표 중앙 정렬 */
+.cal-page .react-calendar__navigation__prev-button svg,
+.cal-page .react-calendar__navigation__next-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
