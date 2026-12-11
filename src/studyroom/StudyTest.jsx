@@ -16,11 +16,12 @@ function formatSeconds(value) {
 
 export default function StudyTest({
   studyTime = {},
+  defaultName = "",
   onStudyFinished,
   onSeatedChange,
   onRestChange,
 }) {
-  const [name, setName] = useState("");
+  const [name, setName] = useState(defaultName);
   const [roomIndex, setRoomIndex] = useState(null);
 
   // 현재 착석 여부
