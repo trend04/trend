@@ -1,0 +1,50 @@
+/* 캘린더와 동일한 바깥 여백과 최대 너비 */
+.home-page {
+    min-height: 100vh;
+    padding: 28px 32px;
+    background: linear-gradient(
+      180deg,
+      #e8f1ff 0%,
+      #f6f9ff 45%,
+      #fff7fa 100%
+    );
+  }
+
+  .home-inner {
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  /* PageBanner의 오른쪽 통계 영역 */
+  .home-page .page-banner-right {
+    width: 340px;
+    margin-bottom: 0;
+  }
+
+  /* 헤더 오른쪽 통계 카드 2개 */
+  .home-header-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .home-header-stat {
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 14px rgba(80, 110, 180, 0.08);
+  }
+
+  /* 작은 화면에서도 통계 카드가 사라지지 않도록 */
+  @media (max-width: 1000px) {
+    .home-page .page-banner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .home-page .page-banner-right {
+      display: block;
+      width: 100%;
+    }
+  }
