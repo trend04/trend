@@ -148,6 +148,7 @@ export default function Root() {
       <div hidden={page !== "스터디카페"}>
         <StudyTest
           isActive={page === "스터디카페"}
+          studyTime={studyTime}
           onStudyFinished={recordStudySession}
           onSeatedChange={setStudyCafeSeated}
           onRestChange={setStudyCafeResting}

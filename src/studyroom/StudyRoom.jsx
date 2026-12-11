@@ -12,6 +12,7 @@ import Room3D, { statusColor, seatKeys } from "./Room3D";
 import Chat from "./Chat";
 import Ranking from "./Ranking";
 import useNow from "./useNow";
+import Icon from "../components/Icon";
 
 const myId = crypto.randomUUID();
 
@@ -239,8 +240,8 @@ export default function StudyRoom({
       {/* 입장 설정 */}
       <div className="study-card" style={{ gridArea: "settings" }}>
         <div className="flex justify-between items-center mb-3">
-          <b className="text-lg">
-            <span className="study-emoji">⚙️</span> 입장 설정
+          <b className="text-lg study-title">
+            <Icon name="settings" size={20} /> 입장 설정
           </b>
 
           <span
@@ -302,14 +303,13 @@ export default function StudyRoom({
           {!mySeat && (
             <button
               onClick={sitFirst}
+              className="study-btn"
               style={{
                 background: "#2f6bff",
                 color: "white",
-                padding: 10,
-                margin: 0,
               }}
             >
-              착석
+              <Icon name="armchair" size={18} /> 착석
             </button>
           )}
 
@@ -317,12 +317,13 @@ export default function StudyRoom({
             <button
               onClick={toggleRest}
               disabled={isLeaving}
-              style={{
-                padding: 10,
-                margin: 0,
-              }}
+              className="study-btn"
             >
-              {me.rest ? "다시 공부" : "휴식"}
+              {me.rest ? (
+                <><Icon name="play" size={16} /> 다시 공부</>
+              ) : (
+                <><Icon name="coffee" size={18} /> 휴식</>
+              )}
             </button>
           )}
 
@@ -330,12 +331,9 @@ export default function StudyRoom({
             <button
               onClick={leave}
               disabled={isLeaving}
-              style={{
-                padding: 10,
-                margin: 0,
-              }}
+              className="study-btn"
             >
-              {isLeaving ? "퇴실 처리 중..." : "퇴실"}
+              <Icon name="logout" size={18} /> {isLeaving ? "퇴실 처리 중..." : "퇴실"}
             </button>
           )}
         </div>
@@ -381,7 +379,7 @@ export default function StudyRoom({
       {/* 3D 방 */}
       <div className="study-card" style={{ gridArea: "main" }}>
         <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
-          <b className="text-lg">
+          <b className="text-lg study-title">
             <span className="study-emoji">{icon}</span> {roomName}
           </b>
 
@@ -393,10 +391,13 @@ export default function StudyRoom({
               padding: "4px 12px",
             }}
           >
-            <span className="study-emoji">👥</span> 현재 참가자 {people}명
-            {" | "}
-            <span className="study-emoji">⏱️</span> 전체 순공{" "}
-            {formatTime(total)}
+            <span className="study-chip-item">
+              <Icon name="users" size={15} /> 현재 참가자 {people}명
+            </span>
+            <span className="study-chip-sep">|</span>
+            <span className="study-chip-item">
+              <Icon name="timer" size={15} /> 전체 순공 {formatTime(total)}
+            </span>
           </span>
         </div>
 
@@ -411,8 +412,8 @@ export default function StudyRoom({
         <Ranking seats={seats} title={roomName} />
 
         <div className="study-card">
-          <b className="text-lg">
-            <span className="study-emoji">🎧</span> 집중 음악
+          <b className="text-lg study-title">
+            <Icon name="headphones" size={20} /> 집중 음악
           </b>
 
           {music || (

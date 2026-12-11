@@ -3,9 +3,19 @@ import StudyRoom from "./StudyRoom";
 import { rooms } from "./rooms";
 import StudyMusic from "./StudyMusic";
 import PageBanner from "../components/PageBanner";
+import Icon from "../components/Icon";
 import "./studyroom.css";
 
+// 초를 00:00:00 형태로 변환
+function formatSeconds(value) {
+  const total = Math.max(0, Math.floor(Number(value) || 0));
+  return [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
+}
+
 export default function StudyTest({
+  studyTime = {},
   onStudyFinished,
   onSeatedChange,
   onRestChange,
@@ -18,6 +28,10 @@ export default function StudyTest({
   const [resting, setResting] = useState(false);
 
   const room = rooms[roomIndex];
+
+  // 오늘 누적 순공 시간 (퇴실, 뽀모도로 기록이 합쳐진 값)
+  const todayKey = new Date().toLocaleDateString("sv-SE");
+  const todaySeconds = Number(studyTime[todayKey]) || 0;
 
   // 착석 상태를 Root.jsx로 전달
   useEffect(() => {
@@ -36,16 +50,22 @@ export default function StudyTest({
   }, []);
 
   return (
-    <div className="study-room study-bg p-4">
-      <div className="mx-auto">
-        {/* 제목 */}
-        <h1 className="text-3xl font-bold text-slate-800">
-          👥 온라인 스터디카페
-        </h1>
-
-        <p className="text-slate-500 mt-1 mb-5">
-          원하는 스터디카페를 선택하고 함께 공부해 보세요.
-        </p>
+    <div className="study-room study-bg study-page">
+      <div className="study-inner">
+        {/* 제목 (공통 배너) */}
+        <PageBanner
+          icon="users"
+          title="온라인 스터디카페"
+          sub="원하는 스터디카페를 선택하고 함께 공부해 보세요."
+          right={
+            <div className="study-header-stat">
+              <p className="text-xs text-slate-500 mb-1">오늘의 순공 시간</p>
+              <p className="text-lg font-bold text-blue-600 tabular-nums">
+                {formatSeconds(todaySeconds)}
+              </p>
+            </div>
+          }
+        />
 
         {/* 방 목록 */}
         {room === undefined && (
@@ -76,19 +96,7 @@ export default function StudyTest({
             <div className="mb-3">
               <button disabled={seated} onClick={() => setRoomIndex(null)}>
                 <span className="inline-flex items-center gap-2">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M19 12H5m7-7-7 7 7 7" />
-                  </svg>
+                  <Icon name="arrowLeft" size={18} />
                   방 목록
                 </span>
               </button>

@@ -1,4 +1,5 @@
 import useNow from "./useNow";
+import Icon from "../components/Icon";
 
 // 밀리초를 00:00:00 형태로 변환
 function formatTime(ms) {
@@ -19,16 +20,21 @@ export default function Ranking({ seats, title }) {
     })
     .sort((a, b) => b.time - a.time);
 
-  const medal = ["🥇", "🥈", "🥉"];
+  // 1~3위는 금, 은, 동색 왕관 아이콘
+  const medalColor = ["#e8a800", "#8d9bb0", "#c47a3a"];
 
   return (
     <div className="study-card">
-      <b className="text-lg">🏆 {title} 랭킹</b>
+      <b className="text-lg study-title">
+        <Icon name="trophy" size={20} /> {title} 랭킹
+      </b>
       <p className="text-sm text-slate-500">현재 방 참가자만 집계</p>
       {list.length === 0 && <p className="text-slate-400 mt-2">아직 앉은 사람이 없어요.</p>}
       {list.map((p, i) => (
         <div key={p.key} className="py-2 border-b border-slate-100" style={{ display: "grid", gridTemplateColumns: "2.5rem 5.5rem auto", alignItems: "center", background: i === 0 ? "#fff8e6" : "none" }}>
-          <span>{medal[i] || i + 1 + "위"}</span>
+          <span style={{ display: "flex", alignItems: "center", color: medalColor[i] }}>
+            {i < 3 ? <Icon name="crown" size={20} /> : <span style={{ color: "#64748b" }}>{i + 1}위</span>}
+          </span>
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
           <span style={{ fontVariantNumeric: "tabular-nums" }}>{formatTime(p.time)}</span>
         </div>
