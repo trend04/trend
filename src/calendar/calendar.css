@@ -137,6 +137,11 @@
 .cal-left, .cal-right { min-width: 0; }
 @media (max-width: 1000px) {
   .cal-grid { grid-template-columns: 1fr; }
+  /* 좁은 화면 순서: 달력 - 표시 안내 - 할 일 */
+  .cal-right { display: contents; }
+  .cal-left { order: 1; }
+  .cal-right .guide { order: 2; margin-top: 0; }
+  .cal-right .day-box { order: 3; }
 }
 
 /* 통계 카드 */

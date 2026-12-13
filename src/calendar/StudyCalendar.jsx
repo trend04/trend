@@ -350,123 +350,11 @@ export default function StudyCalendar({
                 }
               />
             </div>
-
-            {/* 주간 학습 추이 */}
-            <div className="box mt-4">
-              <h2 className="text-lg font-bold flex items-center gap-2">
-                <span className="text-blue-500">
-                  <Icon name="chart" size={20} />
-                </span>
-                주간 학습 추이
-              </h2>
-              <p className="text-sm text-gray-500 mb-2">
-                {week[0].getMonth() + 1}월 {week[0].getDate()}일 ~{" "}
-                {week[6].getMonth() + 1}월 {week[6].getDate()}일
-              </p>
-
-              <div className="week-wrap">
-                <svg viewBox="0 0 420 130" className="week-svg">
-                  {/* 가로 기준선 */}
-                  <line x1="30" y1="90" x2="390" y2="90" stroke="#e8edf5" />
-                  <line
-                    x1="30"
-                    y1="55"
-                    x2="390"
-                    y2="55"
-                    stroke="#f0f3f9"
-                    strokeDasharray="4"
-                  />
-                  <line
-                    x1="30"
-                    y1="20"
-                    x2="390"
-                    y2="20"
-                    stroke="#f0f3f9"
-                    strokeDasharray="4"
-                  />
-
-                  {/* 선 아래 색칠 + 선 */}
-                  <polygon points={area} fill="#dfeaff" opacity="0.7" />
-                  <polyline
-                    points={line}
-                    fill="none"
-                    stroke="#5b8cff"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-
-                  {/* 점, 시간, 요일 */}
-                  {points.map((p, i) => {
-                    const picked = toKey(week[i]) === toKey(date);
-                    return (
-                      <g
-                        key={i}
-                        onClick={() => setDate(week[i])}
-                        style={{ cursor: "pointer" }}
-                      >
-                        <circle
-                          cx={p.x}
-                          cy={p.y}
-                          r={picked ? 6 : 4}
-                          fill={picked ? "#2f6bff" : "white"}
-                          stroke="#5b8cff"
-                          strokeWidth="2.5"
-                        />
-                        {weekSec[i] > 0 && (
-                          <text
-                            x={p.x}
-                            y={p.y - 10}
-                            textAnchor="middle"
-                            fontSize="10"
-                            fill="#5b6b8c"
-                          >
-                            {toShort(weekSec[i])}
-                          </text>
-                        )}
-                        <text
-                          x={p.x}
-                          y="108"
-                          textAnchor="middle"
-                          fontSize="11"
-                          fill={
-                            i === 0
-                              ? "#e5484d"
-                              : i === 6
-                              ? "#2f6bff"
-                              : "#5b6b8c"
-                          }
-                        >
-                          {DAYS[i]}
-                        </text>
-                        <text
-                          x={p.x}
-                          y="122"
-                          textAnchor="middle"
-                          fontSize="10"
-                          fill={picked ? "#2f6bff" : "#9aa5bd"}
-                          fontWeight={picked ? "bold" : "normal"}
-                        >
-                          {week[i].getDate()}일
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-
-                <div className="week-total">
-                  <p className="text-xs text-gray-500">주간 순공 시간</p>
-                  <p className="text-lg font-bold text-blue-600">
-                    {toTime(weekTotal)}
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* 오른쪽: 선택한 날짜 정보 */}
           <div className="cal-right">
-            <div className="box">
+            <div className="box day-box">
               <h2 className="text-xl font-bold flex items-center gap-2">
                 <span className="text-blue-500">
                   <Icon name="pin" size={22} />
@@ -574,6 +462,118 @@ export default function StudyCalendar({
             </div>
           </div>
         </div>
+
+          {/* 주간 학습 추이 */}
+          <div className="box mt-4">
+            <h2 className="text-lg font-bold flex items-center gap-2">
+              <span className="text-blue-500">
+                <Icon name="chart" size={20} />
+              </span>
+              주간 학습 추이
+            </h2>
+            <p className="text-sm text-gray-500 mb-2">
+              {week[0].getMonth() + 1}월 {week[0].getDate()}일 ~{" "}
+              {week[6].getMonth() + 1}월 {week[6].getDate()}일
+            </p>
+
+            <div className="week-wrap">
+              <svg viewBox="0 0 420 130" className="week-svg">
+                {/* 가로 기준선 */}
+                <line x1="30" y1="90" x2="390" y2="90" stroke="#e8edf5" />
+                <line
+                  x1="30"
+                  y1="55"
+                  x2="390"
+                  y2="55"
+                  stroke="#f0f3f9"
+                  strokeDasharray="4"
+                />
+                <line
+                  x1="30"
+                  y1="20"
+                  x2="390"
+                  y2="20"
+                  stroke="#f0f3f9"
+                  strokeDasharray="4"
+                />
+
+                {/* 선 아래 색칠 + 선 */}
+                <polygon points={area} fill="#dfeaff" opacity="0.7" />
+                <polyline
+                  points={line}
+                  fill="none"
+                  stroke="#5b8cff"
+                  strokeWidth="2.5"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+
+                {/* 점, 시간, 요일 */}
+                {points.map((p, i) => {
+                  const picked = toKey(week[i]) === toKey(date);
+                  return (
+                    <g
+                      key={i}
+                      onClick={() => setDate(week[i])}
+                      style={{ cursor: "pointer" }}
+                    >
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r={picked ? 6 : 4}
+                        fill={picked ? "#2f6bff" : "white"}
+                        stroke="#5b8cff"
+                        strokeWidth="2.5"
+                      />
+                      {weekSec[i] > 0 && (
+                        <text
+                          x={p.x}
+                          y={p.y - 10}
+                          textAnchor="middle"
+                          fontSize="10"
+                          fill="#5b6b8c"
+                        >
+                          {toShort(weekSec[i])}
+                        </text>
+                      )}
+                      <text
+                        x={p.x}
+                        y="108"
+                        textAnchor="middle"
+                        fontSize="11"
+                        fill={
+                          i === 0
+                            ? "#e5484d"
+                            : i === 6
+                            ? "#2f6bff"
+                            : "#5b6b8c"
+                        }
+                      >
+                        {DAYS[i]}
+                      </text>
+                      <text
+                        x={p.x}
+                        y="122"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fill={picked ? "#2f6bff" : "#9aa5bd"}
+                        fontWeight={picked ? "bold" : "normal"}
+                      >
+                        {week[i].getDate()}일
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+
+              <div className="week-total">
+                <p className="text-xs text-gray-500">주간 순공 시간</p>
+                <p className="text-lg font-bold text-blue-600">
+                  {toTime(weekTotal)}
+                </p>
+              </div>
+            </div>
+          </div>
       </div>
     </div>
   );
