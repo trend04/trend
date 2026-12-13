@@ -263,3 +263,51 @@
   height: 18px;
   flex-shrink: 0;
 }
+
+
+/* ---------- 핸드폰 화면 (글자와 칸 크기를 화면 폭에 맞게) ---------- */
+@media (max-width: 640px) {
+  .cal-page { padding: 14px 12px; }
+  .box { padding: 14px; border-radius: 18px; }
+  .stat-row { margin-top: 12px; gap: 8px; }
+  .stat-card { padding: 6px 12px; }
+
+  /* 월 이동 줄 */
+  .react-calendar__navigation__label {
+    min-width: 0;
+    padding: 0 6px;
+    font-size: clamp(16px, 4.8vw, 21px) !important;
+  }
+  .react-calendar__navigation button { height: 36px; min-width: 36px; font-size: 20px; }
+  .today-btn {
+    top: 16px;
+    right: 14px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  /* 요일, 날짜 칸 */
+  .react-calendar__month-view__weekdays { font-size: 12px; }
+  .react-calendar .react-calendar__tile {
+    height: clamp(58px, 17vw, 100px);
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: clamp(12px, 3.6vw, 16px);
+  }
+
+  /* 칸 안 표시는 글자를 줄이고 이모지처럼 작게 */
+  .study, .todo { padding: 1px 5px; gap: 2px; font-size: 10px; }
+  .holiday-name { font-size: 10px; }
+
+  /* 아래 카드들 */
+  .task-row { font-size: 14px; }
+  .guide { padding: 12px 14px; font-size: 14px; }
+  .week-svg { min-width: 0; flex-basis: 100%; }
+  .week-total { padding: 10px 16px; font-size: 15px; }
+}
+
+
+/* 주간 학습 추이: 큰 화면에서는 달력 칸과 같은 너비로 맞춤 */
+@media (min-width: 1001px) {
+  .cal-week { width: calc((100% - 16px) * 1.88 / 2.88); }
+}

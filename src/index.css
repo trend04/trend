@@ -60,3 +60,12 @@
     border-radius: 50%;
     flex-shrink: 0;
   }
+
+/* 핸드폰 화면: 상단 탭 메뉴가 한 줄에 안 들어가면 줄바꿈 */
+@media (max-width: 480px) {
+  nav { flex-wrap: wrap; gap: 6px !important; padding: 8px !important; }
+  nav > button {
+    padding: 7px 12px !important;
+    font-size: 13px !important;
+  }
+}

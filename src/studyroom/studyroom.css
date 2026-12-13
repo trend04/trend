@@ -104,3 +104,12 @@
   .study-page .page-banner-right { display: block; width: 100%; }
   .study-page .page-banner { flex-direction: column; align-items: stretch; }
 }
+
+/* 핸드폰 화면: 바깥 여백, 카드 안 여백, 방 목록 글자를 줄임 */
+@media (max-width: 640px) {
+  .study-page { padding: 14px 12px; }
+  .study-card { padding: 14px; border-radius: 14px; }
+  .study-room .room-btn { gap: 12px; padding: 14px; }
+  .room-icon { width: 44px; height: 44px; }
+  .study-header-stat { padding: 10px 12px; }
+}

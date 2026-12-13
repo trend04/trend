@@ -48,3 +48,9 @@
       width: 100%;
     }
   }
+
+  /* 핸드폰 화면: 바깥 여백을 줄이고 통계 글자를 작게 */
+  @media (max-width: 640px) {
+    .home-page { padding: 14px 12px; }
+    .home-header-stat { padding: 10px 10px; }
+  }

@@ -464,7 +464,7 @@ export default function StudyCalendar({
         </div>
 
           {/* 주간 학습 추이 */}
-          <div className="box mt-4">
+          <div className="box mt-4 cal-week">
             <h2 className="text-lg font-bold flex items-center gap-2">
               <span className="text-blue-500">
                 <Icon name="chart" size={20} />
