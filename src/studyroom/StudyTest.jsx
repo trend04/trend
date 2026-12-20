@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
+import { ref, onValue } from "firebase/database";
+import { db } from "./firebase";
+import { seatKeys } from "./Room3D";
 import StudyRoom from "./StudyRoom";
 import { rooms } from "./rooms";
 import StudyMusic from "./StudyMusic";
@@ -23,6 +26,19 @@ export default function StudyTest({
 }) {
   const [name, setName] = useState(defaultName);
   const [roomIndex, setRoomIndex] = useState(null);
+
+  // 방별 현재 인원 (방 목록에서 현원/총원 표시용)
+  const [counts, setCounts] = useState({});
+  useEffect(() => {
+    return onValue(ref(db, "seats"), (snap) => {
+      const all = snap.val() || {};
+      const next = {};
+      Object.keys(all).forEach((id) => {
+        next[id] = Object.keys(all[id] || {}).length;
+      });
+      setCounts(next);
+    });
+  }, []);
 
   // 현재 착석 여부
   const [seated, setSeated] = useState(false);
@@ -85,6 +101,10 @@ export default function StudyTest({
                   <br />
 
                   <span className="text-slate-500 text-sm">{r.desc}</span>
+                </span>
+
+                <span className="room-count">
+                  {counts[r.id] || 0} / {seatKeys.length}명
                 </span>
               </button>
             ))}

@@ -12,7 +12,8 @@ for (let i = 0; i < 20; i++) {
 export const seatKeys = seatList.map((s) => s.key);
 
 // 책상과 상태 색 (모든 방 공통, 파스텔 톤)
-export const statusColor = { empty: "#8dd9a3", study: "#6aa6ff", rest: "#ffd966" };
+// 말풍선(이름표) 테두리 색과 맞춤: 빈 자리 파랑, 공부 중 초록, 휴식 노랑
+export const statusColor = { empty: "#6aa6ff", study: "#4cc38a", rest: "#f5c542" };
 const deskColor = "#efc48c";
 const deskColor2 = "#d9a86c";
 

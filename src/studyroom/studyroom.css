@@ -37,7 +37,7 @@
 /* 왼쪽 설정 / 가운데 방 / 오른쪽 랭킹 3단 (방이 가장 넓게) */
 .study-grid {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 250px;
+  grid-template-columns: 230px minmax(0, 1fr) 320px;
   grid-template-areas: "settings main side";
   gap: 16px;
   align-items: start;
@@ -112,4 +112,13 @@
   .study-room .room-btn { gap: 12px; padding: 14px; }
   .room-icon { width: 44px; height: 44px; }
   .study-header-stat { padding: 10px 12px; }
+}
+
+/* 방 목록의 현원/총원 */
+.room-count {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
 }
