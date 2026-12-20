@@ -29,9 +29,7 @@ function TodayTasks({
   return (
     <section className="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 lg:row-span-2 flex flex-col lg:min-h-[500px]">
       <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
-        <h2 className="text-xl font-bold text-slate-800">
-          오늘의 할 일
-        </h2>
+        <h2 className="text-xl font-bold text-slate-800">오늘의 할 일</h2>
 
         <span className="text-sm font-semibold text-slate-500">
           {completed} / {tasks.length}개 완료
@@ -80,9 +78,7 @@ function TodayTasks({
               <span
                 className={
                   "flex-1 min-w-0 break-words text-sm " +
-                  (task.done
-                    ? "line-through text-slate-400"
-                    : "text-slate-700")
+                  (task.done ? "line-through text-slate-400" : "text-slate-700")
                 }
               >
                 {task.text}
@@ -135,6 +131,7 @@ function PomodoroTimer({
   const startedAtRef = useRef(null);
 
   // 남은 시간 화면 갱신
+
   useEffect(() => {
     if (!isRunning) return;
 
@@ -149,10 +146,17 @@ function PomodoroTimer({
       const remaining = Math.max(0, 1500 - elapsed);
       setTime(remaining);
 
-      // 25분 완료 시 정지
-      // 공부 시간 저장은 초기화 버튼을 눌렀을 때만 실행
+      // 25분이 완료되면 자동으로 공부 시간 기록
       if (remaining === 0) {
+        // 먼저 비워서 중복 저장 방지
+        startedAtRef.current = null;
+
+        // 25분 누적
+        onStudyFinished?.(1500, Date.now());
+
+        // 타이머 종료 및 페이지 이동 잠금 해제
         setIsRunning(false);
+        onPomodoroActiveChange?.(false);
       }
     }
 
@@ -161,7 +165,7 @@ function PomodoroTimer({
     const timer = setInterval(updateTimer, 250);
 
     return () => clearInterval(timer);
-  }, [isRunning]);
+  }, [isRunning, onStudyFinished, onPomodoroActiveChange]);
 
   // 뽀모도로 시작
   function startPomodoro() {
@@ -197,8 +201,6 @@ function PomodoroTimer({
     startedAtRef.current = null;
     setIsRunning(false);
     setTime(1500);
-
-    // 다른 페이지 이동 잠금 해제
     onPomodoroActiveChange?.(false);
   }
 
@@ -207,18 +209,12 @@ function PomodoroTimer({
 
   const label = `${minutes}:${String(seconds).padStart(2, "0")}`;
 
-  const progress = Math.max(
-    0,
-    Math.min(100, ((1500 - time) / 1500) * 100)
-  );
+  const progress = Math.max(0, Math.min(100, ((1500 - time) / 1500) * 100));
 
   return (
     <section className="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 min-w-0">
       <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
-        <h2 className="text-xl font-bold text-slate-800">
-          🍅 뽀모도로 타이머
-        </h2>
-
+        <h2 className="text-xl font-bold text-slate-800">🍅 뽀모도로 타이머</h2>
       </div>
 
       {/* 원형 타이머와 버튼 */}
@@ -234,9 +230,7 @@ function PomodoroTimer({
               {label}
             </p>
 
-            <p className="text-sm text-slate-500 mt-2">
-              집중 시간
-            </p>
+            <p className="text-sm text-slate-500 mt-2">집중 시간</p>
           </div>
         </div>
 
@@ -264,10 +258,10 @@ function PomodoroTimer({
         {studyCafeSeated
           ? "스터디카페 착석 중에는 시작할 수 없습니다"
           : isRunning
-            ? "집중 진행 중!!"
-            : time === 0
-              ? "집중 완료"
-              : "딱 25분만 집중해 볼까요?"}
+          ? "집중 진행 중!!"
+          : time === 0
+          ? "집중 완료"
+          : "딱 25분만 집중해 볼까요?"}
       </p>
     </section>
   );
@@ -279,16 +273,12 @@ function PomodoroTimer({
 
 function loadNotes() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("quickNotes") || "[]"
-    );
+    const saved = JSON.parse(localStorage.getItem("quickNotes") || "[]");
 
     if (!Array.isArray(saved)) return [];
 
     return saved.map((note, i) =>
-      typeof note === "string"
-        ? { id: `old-${i}`, text: note }
-        : note
+      typeof note === "string" ? { id: `old-${i}`, text: note } : note
     );
   } catch {
     return [];
@@ -325,9 +315,7 @@ function QuickNotes() {
 
   return (
     <section className="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 flex flex-col min-w-0">
-      <h2 className="text-xl font-bold text-slate-800 mb-4">
-        빠른 메모
-      </h2>
+      <h2 className="text-xl font-bold text-slate-800 mb-4">빠른 메모</h2>
 
       {/* 메모 입력 */}
       <form onSubmit={addNote} className="flex gap-2 mb-4">
