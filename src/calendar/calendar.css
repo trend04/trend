@@ -137,7 +137,9 @@
 .cal-illust { width: 100%; display: block; }
 .cal-left, .cal-right { min-width: 0; }
 @media (max-width: 1000px) {
-  .cal-grid { grid-template-columns: 1fr; }
+  /* minmax(0, 1fr): 안쪽 내용(입력창 등)이 넓어도 열이 화면보다 커지지 않게 */
+  .cal-grid { grid-template-columns: minmax(0, 1fr); }
+  .cal-grid > *, .cal-right > * { min-width: 0; }
   /* 좁은 화면 순서: 달력 - 표시 안내 - 할 일 */
   .cal-right { display: contents; }
   .cal-left { order: 1; }
