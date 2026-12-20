@@ -89,6 +89,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
+.t-short { display: none; }
 .study {
   background: #e3efff;
   color: #2f6bff;
@@ -298,6 +299,10 @@
   /* 칸 안 표시는 글자를 줄이고 이모지처럼 작게 */
   .study, .todo { padding: 1px 5px; gap: 2px; font-size: 10px; }
   .holiday-name { font-size: 10px; }
+  /* 칸이 좁아서 공부 시간은 짧게(1h30m), 시계 아이콘은 숨김 */
+  .t-full { display: none; }
+  .t-short { display: inline; }
+  .study svg { display: none; }
 
   /* 아래 카드들 */
   .task-row { font-size: 14px; }

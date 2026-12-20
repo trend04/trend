@@ -104,6 +104,14 @@ function toShort(sec) {
   return m === 0 ? `${h}시간` : `${h}시간 ${m}분`;
 }
 
+// 모바일 달력 칸용 더 짧은 시간 (1h30m / 24m / 2h)
+function toCompact(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (h === 0) return `${m}m`;
+  return m === 0 ? `${h}h` : `${h}h${m}m`;
+}
+
 // 초를 몇시간 몇분으로 바꾸기
 const toTime = (sec) =>
   `${Math.floor(sec / 3600)}시간 ${Math.floor((sec % 3600) / 60)}분`;
@@ -215,7 +223,8 @@ export default function StudyCalendar({
         {sec > 0 && (
           <span className="study">
             <Icon name="clock" size={11} />
-            {toShort(sec)}
+            <span className="t-full">{toShort(sec)}</span>
+            <span className="t-short">{toCompact(sec)}</span>
           </span>
         )}
         {list.length > 0 && (
