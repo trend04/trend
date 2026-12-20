@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 let youtubeApiPromise = null;
@@ -36,7 +35,6 @@ export default function StudyMusic({ roomId }) {
   const [loading, setLoading] = useState(true);
   const [playerReady, setPlayerReady] = useState(false);
   const [error, setError] = useState("");
-  const [unavailableIds, setUnavailableIds] = useState([]);
 
   const containerRef = useRef(null);
   const playerRef = useRef(null);
@@ -51,7 +49,6 @@ export default function StudyMusic({ roomId }) {
     setVideos([]);
     setCurrentIndex(0);
     setPlayerReady(false);
-    setUnavailableIds([]);
     videosRef.current = [];
     indexRef.current = 0;
     failedIdsRef.current = new Set();
@@ -152,7 +149,6 @@ export default function StudyMusic({ roomId }) {
               const video = videosRef.current[indexRef.current];
               if (video) {
                 failedIdsRef.current.add(video.id);
-                setUnavailableIds([...failedIdsRef.current]);
               }
               console.warn("YouTube 재생 불가, 다음 영상으로 이동:", event.data);
               moveVideo(1);
@@ -174,14 +170,19 @@ export default function StudyMusic({ roomId }) {
 
   const currentVideo = videos[currentIndex];
 
+  
   return (
     <section className="mt-3">
       {loading && (
-        <p className="text-sm text-slate-500">집중 음악을 불러오는 중...</p>
+        <p className="text-sm text-slate-500">
+          집중 음악을 불러오는 중...
+        </p>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-500">{error}</p>
+        <p role="alert" className="text-sm text-red-500">
+          {error}
+        </p>
       )}
 
       {videos.length > 0 && (
@@ -189,6 +190,7 @@ export default function StudyMusic({ roomId }) {
           <h3 className="font-semibold text-slate-800">
             {currentVideo?.title}
           </h3>
+
           <p className="text-sm text-slate-500">
             {currentVideo?.channel}
           </p>
@@ -207,9 +209,11 @@ export default function StudyMusic({ roomId }) {
             >
               이전 영상
             </button>
+
             <span className="text-xs text-slate-500">
               {currentIndex + 1} / {videos.length}
             </span>
+
             <button
               type="button"
               onClick={() => moveVideo(1)}
@@ -219,44 +223,6 @@ export default function StudyMusic({ roomId }) {
               다음 영상
             </button>
           </div>
-
-          <p className="text-xs text-slate-500">
-            영상이 끝나면 다음 영상으로 넘어갑니다. 재생할 수 없는 영상도 자동으로 건너뜁니다.
-          </p>
-
-          <details className="rounded-lg border border-slate-200 p-2">
-            <summary className="cursor-pointer text-sm font-semibold text-slate-700">
-              재생 목록 ({videos.length}개)
-            </summary>
-            <div className="mt-2 max-h-48 space-y-1 overflow-y-auto">
-              {videos.map((item, i) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => playAt(i)}
-                  disabled={!playerReady || unavailableIds.includes(item.id)}
-                  className={
-                    "block w-full rounded-lg px-2 py-2 text-left text-sm disabled:opacity-40 " +
-                    (i === currentIndex ? "bg-blue-50 font-semibold text-blue-700" : "hover:bg-slate-50 text-slate-700")
-                  }
-                >
-                  {i + 1}. {item.title}
-                  {unavailableIds.includes(item.id) ? " (재생 불가)" : ""}
-                </button>
-              ))}
-            </div>
-          </details>
-
-          {currentVideo && (
-            <a
-              href={"https://www.youtube.com/watch?v=" + encodeURIComponent(currentVideo.id)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-blue-600 underline"
-            >
-              YouTube에서 현재 영상 열기
-            </a>
-          )}
         </div>
       )}
     </section>
